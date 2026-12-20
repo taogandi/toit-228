@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Mobile first, light theme only, system fonts only (no web
+ * font download on slow mobile data).
+ *
+ * Brand = roof terracotta ("toit"). WhatsApp green is reserved for the
+ * contact button so it always stands out.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand: #c2410c;
+  --color-brand-strong: #9a3412;
+  --color-brand-soft: #fff7ed;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-surface: #fafaf9;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-ink: #052e16;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* One visible focus style everywhere, for keyboard users. */
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Long-form text on the static pages. */
+.prose-page h2 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+
+.prose-page p,
+.prose-page ul,
+.prose-page ol {
+  margin-top: 0.75rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.prose-page ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-page ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.prose-page li + li {
+  margin-top: 0.375rem;
+}
+
+.prose-page a {
+  color: var(--color-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-page strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
